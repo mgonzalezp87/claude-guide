@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía de uso — Claude by Anthropic</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sand:    #F5ECD7;
+      --cream:   #FAF8F4;
+      --dark:    #1C1917;
+      --coral:   #CC785C;
+      --coral-light: #E8A98A;
+      --muted:   #6B5E54;
+      --border:  #E2D5C3;
+      --white:   #FFFFFF;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--dark);
+      padding: 24px 48px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    header svg { flex-shrink: 0; }
+
+    header h1 {
+      color: var(--white);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    header span {
+      color: var(--coral-light);
+      font-size: 0.8rem;
+      font-weight: 400;
+      margin-left: 4px;
+      opacity: 0.85;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--dark);
+      padding: 48px 48px 64px;
+      text-align: center;
+    }
+
+    .hero h2 {
+      color: var(--white);
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .hero h2 em {
+      color: var(--coral-light);
+      font-style: normal;
+    }
+
+    .hero p {
+      color: #A89888;
+      font-size: 1.05rem;
+      margin-top: 12px;
+      max-width: 520px;
+      margin-inline: auto;
+      line-height: 1.6;
+    }
+
+    /* TABS */
+    .tabs-wrapper {
+      max-width: 860px;
+      margin: -28px auto 0;
+      width: 100%;
+      padding: 0 24px;
+      flex: 1;
+    }
+
+    .tab-nav {
+      display: flex;
+      gap: 4px;
+      background: var(--sand);
+      border-radius: 14px 14px 0 0;
+      padding: 6px 6px 0;
+      border: 1px solid var(--border);
+      border-bottom: none;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px 20px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      border-radius: 10px 10px 0 0;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tab-btn:hover { background: var(--border); color: var(--dark); }
+
+    .tab-btn.active {
+      background: var(--white);
+      color: var(--coral);
+      font-weight: 600;
+      box-shadow: 0 -2px 0 var(--coral) inset;
+    }
+
+    .tab-content {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      padding: 40px;
+      margin-bottom: 48px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* PANEL CONTENT */
+    .panel-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .panel-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--sand);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .panel-icon svg { width: 26px; height: 26px; }
+
+    .tab-btn svg { width: 18px; height: 18px; flex-shrink: 0; transition: color 0.15s; }
+
+    .panel-header h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .panel-header p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    .steps { display: flex; flex-direction: column; gap: 20px; }
+
+    .step {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--coral);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-body h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .step-body p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .tip {
+      margin-top: 28px;
+      background: var(--sand);
+      border-left: 3px solid var(--coral);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .tip strong { color: var(--dark); }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark);
+      text-align: center;
+      padding: 20px;
+      font-size: 0.85rem;
+      color: #6B5E54;
+    }
+
+    footer strong { color: var(--coral-light); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <!-- Anthropic logomark (simplified) -->
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="32" height="32" rx="8" fill="#CC785C"/>
+      <path d="M10 22L16 10L22 22" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12.5 18H19.5" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <h1>Guía de Claude <span>by Anthropic</span></h1>
+  </header>
+
+  <div class="hero">
+    <h2>Aprende a sacarle el máximo a <em>Claude</em></h2>
+    <p>Una guía práctica de las tres formas principales de trabajar con Claude: conversar, colaborar y programar.</p>
+  </div>
+
+  <div class="tabs-wrapper">
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="showTab('chat', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        Chat
+      </button>
+      <button class="tab-btn" onclick="showTab('cowork', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        Cowork
+      </button>
+      <button class="tab-btn" onclick="showTab('code', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 18 22 12 16 6"/>
+          <polyline points="8 6 2 12 8 18"/>
+        </svg>
+        Code
+      </button>
+    </div>
+
+    <div class="tab-content">
+
+      <!-- CHAT -->
+      <div id="tab-chat" class="tab-panel active">
+        <div class="panel-header">
+          <div class="panel-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Chat</h3>
+            <p>Conversa con Claude como lo harías con un experto en cualquier tema.</p>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h4>Sé directo y específico</h4>
+              <p>En lugar de "explícame IA", prueba "explícame cómo funcionan los transformers en lenguaje simple". Cuanto más contexto des, mejor la respuesta.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h4>Dale un rol si lo necesitas</h4>
+              <p>Puedes decirle "actúa como un abogado", "eres un chef" o "eres mi editor". Claude se adaptará al tono y vocabulario del rol.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h4>Itera y pide mejoras</h4>
+              <p>No tienes que quedarte con la primera respuesta. Pide que sea más corta, más formal, con ejemplos, o en otro idioma.</p>
+            </div>
+          </div>
+        </div>
+        <div class="tip">
+          <strong>Tip:</strong> Usa frases como "Hazlo más conciso" o "Dame una versión más técnica" para refinar la respuesta sin repetir todo el contexto.
+        </div>
+      </div>
+
+      <!-- COWORK -->
+      <div id="tab-cowork" class="tab-panel">
+        <div class="panel-header">
+          <div class="panel-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Cowork</h3>
+            <p>Trabaja junto a Claude en documentos, análisis y proyectos.</p>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h4>Comparte tu contexto completo</h4>
+              <p>Pega el documento, correo o brief directamente en el chat. Claude puede analizar, resumir, editar y sugerir cambios en tiempo real.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h4>Divídelo en tareas concretas</h4>
+              <p>En lugar de "ayúdame con mi proyecto", di "necesito un resumen ejecutivo de 3 párrafos de este texto". Las tareas acotadas dan mejores resultados.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h4>Usa Claude para brainstorming</h4>
+              <p>Pídele 5 alternativas, un análisis FODA, o que haga de "abogado del diablo" para anticipar críticas de tu propuesta.</p>
+            </div>
+          </div>
+        </div>
+        <div class="tip">
+          <strong>Tip:</strong> Empieza con "Trabajemos juntos en..." para que Claude adopte un modo más colaborativo e iterativo.
+        </div>
+      </div>
+
+      <!-- CODE -->
+      <div id="tab-code" class="tab-panel">
+        <div class="panel-header">
+          <div class="panel-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Code</h3>
+            <p>Claude como tu pair programmer: escribe, depura y explica código.</p>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h4>Incluye siempre el lenguaje y contexto</h4>
+              <p>Di "en Python 3.12" o "en React con TypeScript". Agrega qué ya intentaste y qué error obtienes para que Claude no empiece de cero.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h4>Pide explicaciones, no solo código</h4>
+              <p>Agrega "y explícame línea por línea" o "dime qué cambiaría si el input es muy grande". Así aprendes mientras resuelves.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h4>Úsalo para revisar y optimizar</h4>
+              <p>Pega tu código y pide "revísalo en busca de bugs", "sugiere mejoras de rendimiento" o "hazlo más legible siguiendo PEP 8".</p>
+            </div>
+          </div>
+        </div>
+        <div class="tip">
+          <strong>Tip:</strong> Con Claude Code en la terminal puedes darle acceso directo a tus archivos. Escribe <code style="background:#F5ECD7;padding:1px 5px;border-radius:4px;">claude</code> en cualquier proyecto para empezar.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    Autor: <strong>Martin Gonzalez</strong> &nbsp;·&nbsp; Hecho con Claude by Anthropic
+  </footer>
+
+  <script>
+    function showTab(name, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
